@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pixandor.com/sitemap.xml
+Sitemap: https://pixandor.com/progress-knight/sitemap.xml

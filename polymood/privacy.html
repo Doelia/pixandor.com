@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Polymood : politique de confidentialité</title>
+    <link rel="icon" type="image/png" href="favicon.png?v=1">
+    <link rel="apple-touch-icon" href="icon.png?v=3">
+    <style>
+        body { margin: 0; background: #f4ede3; color: #2b241f; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+        main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+        h1, h2 { font-family: ui-serif, Georgia, serif; line-height: 1.2; }
+        h1 { font-size: 34px; margin: 16px 0 4px; }
+        h2 { font-size: 22px; margin: 36px 0 8px; }
+        a { color: #974b29; }
+        .icon { width: 72px; height: 72px; border-radius: 17px; display: block; }
+        .date { color: #6f6359; margin: 0 0 28px; }
+        .summary { background: #fffbf6; border: 1px solid #e2d6c7; border-radius: 16px; padding: 4px 22px; }
+    </style>
+</head>
+<body>
+<main>
+    <img class="icon" src="icon.png?v=3" alt="">
+    <h1>Polymood : politique de confidentialité</h1>
+    <p class="date">Dernière mise à jour : 25 décembre 2026</p>
+
+    <div class="summary">
+        <p><strong>En bref</strong></p>
+        <ul>
+            <li>Pas de compte, pas de publicité, pas de mesure d’audience.</li>
+            <li>Par défaut, le carnet reste sur le téléphone.</li>
+            <li>Si la sauvegarde dans le cloud est activée, une copie du carnet est chiffrée sur le téléphone, puis envoyée sur notre serveur en France. Sans le code, personne ne peut la lire, pas même le développeur.</li>
+        </ul>
+    </div>
+
+    <h2>Qui est responsable</h2>
+    <p>Polymood est une application pour iPhone et Android créée sous le nom Pixandor par Stéphane Wouters, développeur indépendant en France, responsable des traitements décrits ici. Contact : <a href="mailto:contact@pixandor.com">contact@pixandor.com</a>.</p>
+
+    <h2>Le carnet, sur le téléphone</h2>
+    <p>Les domaines, les niveaux, les mots, les notes du jour et les réglages sont enregistrés sur le téléphone. Ils ne sont inclus ni dans la sauvegarde iCloud, ni dans la sauvegarde Google. Supprimer l’application les efface du téléphone.</p>
+    <p>Selon ce qui y est écrit, le carnet peut contenir des informations sensibles, par exemple sur la santé ou la vie intime. Chacun choisit ce qu’il y note.</p>
+
+    <h2>La sauvegarde chiffrée, facultative</h2>
+    <p>Elle est désactivée par défaut. Elle sert à retrouver le carnet sur un nouveau téléphone.</p>
+    <ul>
+        <li><strong>Ce qui est envoyé :</strong> le carnet (domaines, niveaux, mots et notes) et les réglages, chiffrés avant l’envoi. Le type de téléphone, la version de l’application et sa langue sont envoyés sans ce chiffrement.</li>
+        <li><strong>À quoi c’est rattaché :</strong> à un identifiant calculé à partir d’un code tiré au hasard, sans nom ni adresse e-mail. Le code et la clé de chiffrement ne sont jamais envoyés au serveur.</li>
+        <li><strong>Où :</strong> sur un serveur hébergé en France par OVH. Les échanges sont aussi chiffrés pendant le transport et passent par Cloudflare, qui protège le serveur.</li>
+        <li><strong>Qui peut la lire :</strong> toute personne qui a le code, à garder donc pour soi. Ni le développeur, ni l’hébergeur, ni Cloudflare ne peuvent la lire. Un code perdu ne peut pas être retrouvé.</li>
+        <li><strong>Ce que le développeur voit :</strong> le type de téléphone, la version, la langue, la taille de la copie et les dates d’envoi. Il s’en sert pour faire fonctionner le service et l’améliorer. Ces informations ne sont ni vendues, ni utilisées pour de la publicité.</li>
+    </ul>
+
+    <h2>Supprimer la sauvegarde</h2>
+    <p>Dans Réglages, puis Sauvegarde, « Supprimer ma copie dans le cloud » efface la copie du serveur. Désactiver la sauvegarde sans la supprimer, ou supprimer seulement l’application, laisse la copie en ligne.</p>
+    <p>Le serveur fait aussi une copie de sécurité chaque jour, pour se remettre d’une panne. Une sauvegarde supprimée peut encore figurer dans les copies plus anciennes. Elle y reste illisible sans le code. Pour la faire effacer de là aussi, écrire à <a href="mailto:contact@pixandor.com">contact@pixandor.com</a> en indiquant la date et l’heure de la dernière sauvegarde, affichées dans l’application avant la suppression. Ne jamais envoyer le code.</p>
+
+    <h2>Connexions techniques</h2>
+    <p>À l’ouverture, l’application vérifie si une mise à jour est disponible auprès d’Expo, le service qui les distribue. Expo reçoit alors l’adresse IP et des informations techniques, comme la version de l’application et un identifiant d’installation. Rien du carnet ne lui est transmis.</p>
+    <p>Quand la sauvegarde est utilisée, notre serveur et Cloudflare traitent aussi l’adresse IP, pour acheminer les échanges et limiter les abus. Expo et Cloudflare sont des entreprises américaines : ces données techniques, et pour Cloudflare le passage de la sauvegarde chiffrée, peuvent être traités hors de l’Union européenne.</p>
+    <p>En savoir plus : <a href="https://expo.dev/privacy">confidentialité d’Expo</a> et <a href="https://www.cloudflare.com/privacypolicy/">confidentialité de Cloudflare</a>.</p>
+
+    <h2>Verrouillage et rappels</h2>
+    <p>Le verrouillage par visage, empreinte ou code est géré par le téléphone : Polymood sait seulement si l’accès est accepté, sans jamais recevoir le visage, l’empreinte ou le code. Les rappels sont créés sur le téléphone, sans passer par un serveur.</p>
+
+    <h2>Export et import</h2>
+    <p>Le carnet peut être exporté dans un fichier CSV. Ce fichier n’est pas chiffré : bien choisir où l’enregistrer et avec qui le partager.</p>
+
+    <h2>Base légale</h2>
+    <p>La sauvegarde repose sur le consentement, qui peut être retiré à tout moment en la désactivant et en la supprimant. Les connexions techniques reposent sur notre intérêt légitime à faire fonctionner, mettre à jour et protéger l’application.</p>
+
+    <h2>Durée de conservation</h2>
+    <p>La sauvegarde en ligne est conservée jusqu’à sa suppression. Un message envoyé au contact est gardé le temps d’y répondre et d’assurer le suivi.</p>
+
+    <h2>Enfants</h2>
+    <p>Polymood ne s’adresse pas aux enfants de moins de 15 ans. Si un enfant semble nous avoir transmis des données, nous écrire : elles seront supprimées.</p>
+
+    <h2>Droits sur les données</h2>
+    <p>Toute personne peut demander à accéder à ses données, les corriger, les supprimer, en recevoir une copie, en limiter l’usage ou s’y opposer. La plupart de ces actions se font directement dans l’application. Pour le reste, écrire à <a href="mailto:contact@pixandor.com">contact@pixandor.com</a>. Comme il n’y a pas de compte, la date et l’heure de la dernière sauvegarde serviront à la retrouver. Nous ne pouvons pas en lire le contenu, et le code ne doit jamais nous être envoyé.</p>
+    <p>Une réclamation peut aussi être adressée à la <a href="https://www.cnil.fr">CNIL</a>.</p>
+
+    <h2>Modifications</h2>
+    <p>Si cette politique change, cette page et la date en haut seront mises à jour.</p>
+
+    <p><a href="support.html">Aide et contact</a></p>
+</main>
+</body>
+</html>

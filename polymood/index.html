@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Polymood: Mood &amp; Life Tracker</title>
+    <meta name="description" content="Quand ça ne va pas, tout ne va pas mal. Polymood sépare les choses, et garde une trace des bons côtés comme des mauvais.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pixandor.com/polymood/">
+    <meta property="og:title" content="Polymood: Mood &amp; Life Tracker">
+    <meta property="og:description" content="Quand ça ne va pas, tout ne va pas mal. Polymood sépare les choses, et garde une trace des bons côtés comme des mauvais.">
+    <meta property="og:image" content="https://pixandor.com/polymood/paysage.jpg">
+    <link rel="canonical" href="https://pixandor.com/polymood/">
+    <link rel="icon" type="image/png" href="favicon.png?v=1">
+    <link rel="apple-touch-icon" href="icon.png?v=3">
+    <style>
+        @font-face { font-family: Fraunces; font-weight: 600; font-display: swap; src: url(fraunces-600.ttf) format("truetype"); }
+        @font-face { font-family: Fraunces; font-weight: 500; font-style: italic; font-display: swap; src: url(fraunces-500-italic.ttf) format("truetype"); }
+        * { box-sizing: border-box; }
+        body { overflow-x: clip; margin: 0; background: #f5efe3; color: #2b241f; font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+        main { position: relative; overflow: hidden; padding: 56px 20px 34px; background: #f6ecd9 url(paysage.jpg) center bottom / max(100%, 1180px) auto no-repeat; }
+        main::before { content: ""; position: absolute; inset: 0 0 auto; height: 420px; background: linear-gradient(#f6ecd9 40%, #f6ecd900); }
+        main > * { position: relative; }
+        h1 { font: 600 64px/1.05 Fraunces, ui-serif, Georgia, serif; letter-spacing: -.02em; margin: 18px 0 14px; }
+        p { text-wrap: balance; }
+        .icon { width: 84px; height: 84px; border-radius: 19px; box-shadow: 0 8px 22px #2b241f2e; }
+        .tagline { font: italic 500 32px/1.2 Fraunces, ui-serif, Georgia, serif; color: #8c4526; margin: 0 0 28px; }
+        .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        .store { display: flex; align-items: center; justify-content: center; gap: 12px; min-width: 190px; padding: 10px 26px 10px 20px; text-align: left; text-decoration: none; border-radius: 999px; background: #2b241f; color: #fff; font-weight: 600; font-size: 18px; line-height: 1.2; }
+        .store[hidden] { display: none; }
+        .store svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .store small { display: block; font-size: 13px; font-weight: 400; opacity: .8; }
+        .slider { --w: 300px; margin: 40px -20px 0; outline-offset: -4px; }
+        .stage { position: relative; width: calc(var(--w) * 3.1); height: calc(var(--w) * 2.3); left: 50%; translate: -50% 0; }
+        .slides { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+        .phone { position: absolute; left: 50%; top: 0; width: var(--w); margin-left: calc(var(--w) / -2); padding: calc(var(--w) * .03); border-radius: calc(var(--w) * .165); background: #1c1815; box-shadow: inset 0 0 0 1.5px #6e6258, 0 30px 60px -12px #2b241f80, 0 10px 22px #2b241f33; transition: transform .5s cubic-bezier(.3, .8, .3, 1), opacity .4s; }
+        .phone img { display: block; width: 100%; height: auto; border-radius: calc(var(--w) * .137); pointer-events: none; }
+        .phone::after { content: ""; position: absolute; top: calc(var(--w) * .062); left: 50%; width: 28%; height: calc(var(--w) * .075); margin-left: -14%; border-radius: 99px; background: #1c1815; }
+        .faces { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+        .faces span { position: absolute; width: calc(var(--w) * .2); aspect-ratio: 1; padding: calc(var(--w) * .016); border-radius: 48% 52% 46% 54%; box-shadow: 0 8px 18px #2b241f33; }
+        .faces svg { display: block; width: 100%; fill: none; stroke: #2b241f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .faces .g1 { left: -1%; top: 62%; rotate: -10deg; }
+        .faces .g2 { left: 5%; top: 1%; rotate: 8deg; }
+        .faces .g3 { left: 29.5%; top: 88%; rotate: -5deg; }
+        .faces .g4 { right: 28%; top: 86%; rotate: 9deg; }
+        .faces .g5 { right: 3%; top: 2%; rotate: -8deg; }
+        .captions { display: grid; margin: 26px 24px 12px; }
+        .captions p { grid-area: 1 / 1; margin: 0; color: #5d5148; opacity: 0; visibility: hidden; transition: opacity .35s; }
+        .captions .on { opacity: 1; visibility: visible; }
+        .captions strong { display: block; margin-bottom: 4px; font: 600 28px/1.25 Fraunces, ui-serif, Georgia, serif; color: #2b241f; }
+        .controls { display: flex; justify-content: center; align-items: center; gap: 18px; }
+        .controls button { display: grid; place-items: center; padding: 0; border: 0; background: none; color: #2b241f; cursor: pointer; }
+        .arrow { width: 48px; height: 48px; border-radius: 50%; }
+        .controls .arrow { background: #fffaf3; box-shadow: 0 4px 12px #2b241f24; }
+        .arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .dots { display: flex; }
+        .dots button { width: 24px; height: 44px; }
+        .dots button::before { content: ""; width: 9px; height: 9px; border-radius: 48% 52% 46% 54%; background: #2b241f33; transition: background .3s, transform .3s; }
+        .dots button[aria-current]::before { background: #b8643e; transform: scale(1.35); }
+        @media (prefers-reduced-motion: reduce) { .phone, .captions p { transition: none; } }
+        footer { padding: 22px 20px 34px; font-size: 14px; color: #6f6359; }
+        footer p { font-size: 17px; margin: 0 0 14px; color: #2b241f; }
+        footer a { color: #974b29; }
+        @media (max-width: 760px) {
+            main { padding: 40px 20px 26px; background-color: #f5efe3; background-size: auto 900px; background-position: center bottom 150px; }
+            h1 { font-size: 50px; }
+            .tagline { font-size: 28px; }
+            .slider { --w: 214px; --x: .7; margin-top: 34px; }
+            .faces .g1, .faces .g2, .faces .g5 { display: none; }
+            .captions strong { font-size: 24px; }
+            .controls { gap: 6px; }
+            .stores { gap: 10px; }
+            .store { min-width: 0; flex: 0 1 165px; padding: 10px 16px 10px 12px; gap: 8px; font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <img class="icon" src="icon.png?v=3" alt="">
+    <h1>Polymood</h1>
+    <p class="tagline">Journal d’humeur par domaine</p>
+    <div class="stores">
+        <a class="store" href="https://apps.apple.com/fr/app/id6850343676"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 5.5h3"/></svg><span><small>iPhone</small>App Store</span></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=fr.doelia.polymood"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0zM7 9.6 5.2 6.8M17 9.6l1.8-2.8M9 13.5v.4M15 13.5v.4"/></svg><span><small>Android</small>Google Play</span></a>
+    </div>
+    <div class="slider" role="group" tabindex="0" aria-label="Captures de l’app">
+    <div class="stage">
+    <ul class="slides">
+        <li class="phone"><img src="slides/1.jpg?v=6700c7d5" width="690" height="1500" draggable="false" alt="Une minute par jour suffit"></li>
+        <li class="phone"><img src="slides/3.jpg?v=6700c7d5" width="690" height="1500" draggable="false" alt="Quand ça ne va pas, tout ne va pas mal"></li>
+        <li class="phone"><img src="slides/6.jpg?v=6700c7d5" width="690" height="1500" draggable="false" alt="Noter ce qui compte vraiment"></li>
+        <li class="phone"><img src="slides/2.jpg?v=6700c7d5" width="690" height="1500" draggable="false" alt="Un domaine à la fois"></li>
+        <li class="phone"><img src="slides/4.jpg?v=6700c7d5" width="690" height="1500" draggable="false" alt="Des journées à relire"></li>
+    </ul>
+        <div class="faces" aria-hidden="true">
+        <span class="g1" style="background:#DE7F6E"><svg viewBox="0 0 24 24"><path d="M6.2 8.6q1.6-.2 3.2-1.6M17.8 8.6q-1.6-.2-3.2-1.6M7.8 10.8v.4M16.2 10.8v.4"/><path d="M7.4 17.6q4.6-3.2 9.2 0"/></svg></span>
+        <span class="g2" style="background:#EDAA7C"><svg viewBox="0 0 24 24"><path d="M7.8 9.6v.4M16.2 9.6v.4"/><path d="M7 17.2q5-2.4 10 0"/></svg></span>
+        <span class="g3" style="background:#DDD3C1"><svg viewBox="0 0 24 24"><path d="M7.8 9.4v.4M16.2 9.4v.4"/><path d="M7 16.2h10"/></svg></span>
+        <span class="g4" style="background:#AFCF8E"><svg viewBox="0 0 24 24"><path d="M7.8 9.2v.4M16.2 9.2v.4"/><path d="M6.8 14.6q5.2 4 10.4 0"/></svg></span>
+        <span class="g5" style="background:#6DB07A"><svg viewBox="0 0 24 24"><path d="M6.4 10q1.4-1.8 2.8 0M14.8 10q1.4-1.8 2.8 0"/><path d="M6 14q6 6.6 12 0"/></svg></span>
+        </div>
+    </div>
+    <div class="captions" aria-live="polite">
+        <p><strong>Une minute par jour suffit</strong>Chaque partie de la vie a sa propre note.</p>
+        <p><strong>Quand ça ne va pas, tout ne va pas mal</strong>Noter chaque partie de la vie, et retenir aussi ce qui va bien.</p>
+        <p><strong>Noter ce qui compte vraiment</strong>Plus de 70 domaines, des amis au jardinage. Et d’autres à créer.</p>
+        <p><strong>Un domaine à la fois</strong>Un niveau, et un mot si besoin.</p>
+        <p><strong>Des journées à relire</strong>Les niveaux et les notes, mois par mois.</p>
+    </div>
+    <div class="controls">
+        <button class="arrow prev" type="button" aria-label="Capture précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="dots"><button type="button" aria-label="Capture 1"></button><button type="button" aria-label="Capture 2"></button><button type="button" aria-label="Capture 3"></button><button type="button" aria-label="Capture 4"></button><button type="button" aria-label="Capture 5"></button></div>
+        <button class="arrow next" type="button" aria-label="Capture suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    </div>
+</main>
+<footer>
+    <a href="privacy.html">Politique de confidentialité</a> - <a href="support.html">Aide et contact</a>
+</footer>
+<script>
+    const slider = document.querySelector('.slider');
+    const track = document.querySelector('.slides');
+    const items = [...track.children];
+    const dots = [...document.querySelectorAll('.dots button')];
+    const count = items.length;
+    const captions = [...document.querySelectorAll('.captions p')];
+    const steps = [[0, 0, 1, 1, 0], [88, 7, .88, 1, 7], [96, 9, .8, 0, 9], [96, 9, .8, 0, 9], [96, 9, .8, 0, 9]];
+    let current = 0;
+    let start = null;
+    let lastWheel = 0;
+    const show = index => {
+        current = (index + count) % count;
+        items.forEach((item, i) => {
+            const offset = (i - current + count + count / 2) % count - count / 2;
+            const [x, y, scale, opacity, angle] = steps[Math.abs(offset)];
+            item.style.transform = `translate(calc(${Math.sign(offset) * x}% * var(--x, 1)), ${y}%) rotate(${Math.sign(offset) * angle}deg) scale(${scale})`;
+            item.style.opacity = opacity;
+            item.style.zIndex = count - Math.abs(offset);
+            item.setAttribute('aria-hidden', offset !== 0);
+        });
+        captions.forEach((caption, i) => caption.classList.toggle('on', i === current));
+        dots.forEach((dot, i) => i === current ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current'));
+    };
+    document.querySelector('.prev').addEventListener('click', () => show(current - 1));
+    document.querySelector('.next').addEventListener('click', () => show(current + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+    slider.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') show(current - 1);
+        if (event.key === 'ArrowRight') show(current + 1);
+    });
+    track.addEventListener('pointerdown', event => {
+        start = event.clientX;
+        track.setPointerCapture(event.pointerId);
+    });
+    track.addEventListener('pointerup', event => {
+        if (start === null) return;
+        const moved = event.clientX - start;
+        const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+        const half = items[0].offsetWidth / 2;
+        start = null;
+        if (Math.abs(moved) > 30) show(current - Math.sign(moved));
+        else if (Math.abs(event.clientX - center) > half) show(current + Math.sign(event.clientX - center));
+    });
+    track.addEventListener('pointercancel', () => { start = null; });
+    track.addEventListener('wheel', event => {
+        if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+        event.preventDefault();
+        if (Math.abs(event.deltaX) < 12 || event.timeStamp - lastWheel < 500) return;
+        lastWheel = event.timeStamp;
+        show(current + Math.sign(event.deltaX));
+    }, {passive: false});
+    show(0);
+</script>
+</body>
+</html>
