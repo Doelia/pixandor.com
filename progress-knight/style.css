@@ -106,3 +106,17 @@ article .notice{padding-left:16px;border-left:3px solid var(--gold)}
 .paths figure{margin:0}
 .paths img{width:100%;height:auto;border-radius:12px}
 .paths figcaption{margin-top:10px;text-align:center;font-weight:900}
+.help .intro{font-size:19px;margin-top:18px}
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.contact a{display:inline-block;padding:13px 22px;border:2px solid var(--gold);border-radius:8px;font-weight:900;text-decoration:none}
+.contact a:hover{background:var(--dark)}
+.contact .main{background:var(--gold);color:#241c10}
+.contact .main:hover{background:#ffdc88}
+.help .mail{font-size:16px;margin-top:14px}
+.help .include{margin-top:28px}
+.topics{background:var(--dark)}
+.topics .notice{margin-top:0}
+.topics .spoiler{background:var(--bg);margin-top:12px}
+.topics .spoiler summary{font-size:18px;line-height:1.35}
+.topics .spoiler ol{margin-top:0}
+@media(max-width:480px){.contact a{width:100%;text-align:center}}
